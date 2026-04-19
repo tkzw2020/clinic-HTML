@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>たきざわクリニック | 精神科・内科の訪問診療</title>
+  <style>
+    :root {
+      --cream: #fbf8f0;
+      --cream-deep: #f3ede0;
+      --line: #ddd4c5;
+      --text: #1f1a17;
+      --heading: #201814;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.85;
+    }
+
+    .container {
+      width: min(980px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--cream);
+      border-bottom: 1px solid var(--line);
+      padding: 28px 0 22px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .corp {
+      font-size: 0.9rem;
+      color: #5a514b;
+      margin-bottom: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    .site-title {
+      margin: 0;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      color: var(--heading);
+      line-height: 1.3;
+      letter-spacing: 0.04em;
+    }
+
+    .site-sub {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      color: #4f4640;
+    }
+
+    .header-contact {
+      min-width: 280px;
+      background: var(--cream-deep);
+      border: 1px solid var(--line);
+      padding: 14px 16px;
+    }
+
+    .header-contact strong {
+      display: block;
+      color: var(--heading);
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .header-contact div {
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    main {
+      padding: 28px 0 64px;
+    }
+
+    section {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.45rem;
+      color: var(--heading);
+      line-height: 1.4;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 1.08rem;
+      color: var(--heading);
+      line-height: 1.5;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    .lead {
+      font-size: 1.05rem;
+    }
+
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      color: #6b615a;
+      margin-bottom: 10px;
+    }
+
+    .grid-2,
+    .grid-3 {
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .box {
+      background: var(--cream-deep);
+      border: 1px solid var(--line);
+      padding: 18px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 1.2em;
+    }
+
+    li + li {
+      margin-top: 6px;
+    }
+
+    .flow-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .flow-item {
+      background: var(--cream-deep);
+      border: 1px solid var(--line);
+      padding: 16px 18px;
+    }
+
+    .flow-item strong {
+      color: var(--heading);
+    }
+
+    .faq-item + .faq-item {
+      border-top: 1px solid var(--line);
+      margin-top: 12px;
+      padding-top: 12px;
+    }
+
+    .faq-q {
+      font-weight: 700;
+      color: var(--heading);
+      margin-bottom: 4px;
+    }
+
+    .contact-footer {
+      background: #f6f0e5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 18px 0 28px;
+      color: #5e544d;
+      font-size: 0.92rem;
+      background: var(--cream);
+    }
+
+
+    .back-to-top {
+      cursor: pointer;
+      font-family: inherit;
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      background: #3a2f29;
+      color: #fbf8f0;
+      border: 1px solid #2a211d;
+      text-decoration: none;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+      z-index: 1000;
+    }
+
+    .back-to-top:hover {
+      background: #2d241f;
+    }
+
+    @media (max-width: 860px) {
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .header-top {
+        flex-direction: column;
+      }
+
+      .header-contact {
+        width: 100%;
+        min-width: 0;
+      }
+
+      section {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button class="back-to-top" id="backToTop" aria-label="ページ上部へ戻る" type="button">▲</button>
+  <header id="top">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="corp">医療法人 吹生会</div>
+          <p class="site-sub">精神科・内科の訪問診療</p>
+          <h1 class="site-title">たきざわクリニック</h1>
+        </div>
+
+        <div class="header-contact">
+          <strong>お問い合わせ</strong>
+          <div>電話：06-6816-1000</div>
+          <div>メール：abebe1215@gmail.com</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section>
+        <div class="eyebrow">INTRODUCTION</div>
+        <h2>ご自宅での療養生活を、医療の面から支えます</h2>
+        <p class="lead">
+          ご自宅で療養生活を送っている方のもとへ医師が訪問し、その方の病気や障がいに応じた医療を提供します。
+          認知症、精神疾患、内科疾患などにより通院が難しい方に対し、在宅での診療を行っています。
+        </p>
+      </section>
+
+      <section>
+        <div class="eyebrow">CONSULTATION</div>
+        <h2>こんな方をご相談ください</h2>
+        <ul>
+          <li>認知症があり、病院へ連れて行くことが難しい</li>
+          <li>気分の落ち込みや不安、不眠など精神的な不調がある</li>
+          <li>統合失調症、うつ病、強迫症状などで通院継続が難しい</li>
+          <li>寝たきりや身体機能の低下があり、自宅での診療が必要</li>
+          <li>病院にも介護にもつながっておらず、まず医師の診察が必要と思われる</li>
+          <li>どこへ相談したらよいかわからない</li>
+        </ul>
+      </section>
+
+      <section>
+        <div class="eyebrow">CLINIC INFORMATION</div>
+        <h2>訪問診療について</h2>
+        <p>
+          訪問診療とは、通院が困難な方のご自宅や施設へ医師が定期的に訪問し、診察や治療、体調管理を行う医療です。
+          当院では、精神科疾患と内科疾患の両面を意識しながら、在宅で安心して療養生活を続けられるよう支援しています。
+        </p>
+
+        <div class="grid-3">
+          <div class="box">
+            <h3>認知症の訪問診療</h3>
+            <p>認知症により病院へ連れて行くことが難しい方への訪問診療を行います。生活習慣病など内科的な管理も含めてみていきます。</p>
+          </div>
+          <div class="box">
+            <h3>精神科の訪問診療</h3>
+            <p>統合失調症、うつ病、強迫症状など、精神疾患全般を対象としています。通院継続が難しい方もご相談ください。</p>
+          </div>
+          <div class="box">
+            <h3>内科的な管理</h3>
+            <p>高血圧、糖尿病、発熱時対応など、在宅で必要な内科診療にも対応します。身体面も含めて状態を確認します。</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="eyebrow">MEDICAL INFORMATION</div>
+        <h2>診療内容</h2>
+        <div class="grid-2">
+          <div class="box">
+            <ul>
+              <li>月2回程度の定期訪問</li>
+              <li>必要時の臨時対応・時間外対応</li>
+              <li>精神科疾患と内科疾患の診療</li>
+            </ul>
+          </div>
+          <div class="box">
+            <ul>
+              <li>お薬の調整</li>
+              <li>訪問看護ステーション、薬局などとの連携</li>
+              <li>予防接種（インフルエンザ、コロナ、肺炎球菌、帯状疱疹など）</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="eyebrow">FOR SUPPORTERS</div>
+        <h2>地域の支援者の皆さまへ</h2>
+        <p>
+          当院では、相談支援専門員、地域包括支援センター、ケアマネジャー、訪問看護ステーション、
+          薬局、施設職員の皆さまと連携しながら訪問診療を行っています。
+        </p>
+
+        <div class="grid-2">
+          <div class="box">
+            <h3>このようなケースをご相談ください</h3>
+            <ul>
+              <li>医療につながっておらず、まず医師の評価が必要と思われる</li>
+              <li>通院困難で受診の調整が進まない</li>
+              <li>精神面と身体面の両方が気になる</li>
+              <li>本人や家族が病状をうまく説明できず、支援が進みにくい</li>
+              <li>在宅療養を続けるうえで医療の関与が必要</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>ご相談方法</h3>
+            <p>
+              まずはお電話またはメールでご連絡ください。患者さんの生活状況、これまでの医療歴、
+              現在困っていることなどをうかがい、訪問診療導入の可否を検討いたします。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="eyebrow">FLOW</div>
+        <h2>ご利用の流れ</h2>
+        <div class="flow-list">
+          <div class="flow-item"><strong>1. まずはご相談</strong><br>ご家族、相談員さん、ケアマネジャーさんなどからご連絡ください。</div>
+          <div class="flow-item"><strong>2. 情報整理</strong><br>生活状況、既往歴、現在の困りごとなどをうかがい、訪問診療が適しているかを検討します。</div>
+          <div class="flow-item"><strong>3. 訪問診療のご提案</strong><br>状況に応じて訪問診療の導入をご提案し、必要に応じて他職種とも連携します。</div>
+          <div class="flow-item"><strong>4. 定期訪問開始</strong><br>月2回程度の定期訪問を中心に、在宅療養を支えます。</div>
+        </div>
+      </section>
+
+      <section>
+        <div class="eyebrow">FAQ</div>
+        <h2>よくあるご質問</h2>
+
+        <div class="faq-item">
+          <div class="faq-q">Q. 本人が病院に行きたがらないのですが、相談できますか？</div>
+          <div>A. はい。通院が難しい理由も含めて状況をうかがい、訪問診療が適しているかを検討します。</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Q. 認知症かどうかわからない段階でも相談できますか？</div>
+          <div>A. はい。もの忘れや生活面の変化、ご家族の困りごとなども含めてご相談ください。</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Q. 精神科だけですか？</div>
+          <div>A. 精神科だけでなく、内科的な管理にも対応しています。</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Q. ケアマネジャーや相談員から相談してもよいですか？</div>
+          <div>A. はい。地域の支援者の方からのご相談も大切な入り口のひとつです。</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q">Q. 施設への訪問も可能ですか？</div>
+          <div>A. 状況によりますので、まずはご相談ください。</div>
+        </div>
+      </section>
+
+      <section class="contact-footer">
+        <div class="eyebrow">CONTACT</div>
+        <h2>お問い合わせ</h2>
+        <p>
+          ご相談の際は、お電話またはメールでご連絡ください。<br>
+          ご本人、ご家族、ケアマネジャー、相談員の方などからのご相談を受け付けています。
+        </p>
+        <p>
+          <strong>たきざわクリニック</strong><br>
+          運営法人：医療法人 吹生会<br>
+          住所：吹田市山田東1-10-34-203<br>
+          電話：06-6816-1000<br>
+          メール：abebe1215@gmail.com
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">© 医療法人 吹生会 たきざわクリニック</div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const btn = document.getElementById('backToTop');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
